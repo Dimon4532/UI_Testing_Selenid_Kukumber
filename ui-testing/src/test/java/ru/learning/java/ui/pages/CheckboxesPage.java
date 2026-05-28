@@ -11,7 +11,7 @@ import static com.codeborne.selenide.Selenide.$$;
 import static com.codeborne.selenide.Selenide.open;
 
 /**
- * Page Object для страницы https://the-internet.herokuapp.com/checkboxes
+ * Page Object для страницы <a href="https://the-internet.herokuapp.com/checkboxes">...</a>
  */
 public class CheckboxesPage {
 

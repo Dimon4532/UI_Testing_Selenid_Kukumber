@@ -28,7 +28,7 @@
         <!--  SLF4J  -->
         <slf4j.version>2.0.16</slf4j.version>
         <!--  Logback  -->
-        <logback-classic.version>1.5.16</logback-classic.version>
+        <logback-classic.version>1.5.32</logback-classic.version>
 
         <!--  Plugin  -->
         <!--  Maven Surefire  -->
