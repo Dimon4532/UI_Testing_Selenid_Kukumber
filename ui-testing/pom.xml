@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ru.learning.java</groupId>
+    <artifactId>ui-testing</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!--  Dependencies -->
+        <!--  JUnit 5  -->
+        <junit.version>5.11.4</junit.version>
+        <!--  JUnit Platform Suite  -->
+        <junit-platform-suite.version>1.11.4</junit-platform-suite.version>
+        <!--  AssertJ  -->
+        <assertj.version>3.27.7</assertj.version>
+        <!--  Allure REST Assured  -->
+        <allure.version>2.32.0</allure.version>
+        <!--  Selenide  -->
+        <selenide.version>7.16.1</selenide.version>
+        <!--  Cucumber  -->
+        <cucumber.version>7.20.1</cucumber.version>
+        <!--  SLF4J  -->
+        <slf4j.version>2.0.16</slf4j.version>
+        <!--  Logback  -->
+        <logback-classic.version>1.5.16</logback-classic.version>
+
+        <!--  Plugin  -->
+        <!--  Maven Surefire  -->
+        <maven-surefire.version>3.5.2</maven-surefire.version>
+        <!--  Allure Maven Plugin  -->
+        <allure-maven.version>2.14.0</allure-maven.version>
+    </properties>
+
+    <dependencies>
+        <!--  JUnit 5  -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  JUnit Platform Suite  -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <version>${junit-platform-suite.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  AssertJ  -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Selenide: обёртка над Selenium с авто-ожиданиями -->
+        <dependency>
+            <groupId>com.codeborne</groupId>
+            <artifactId>selenide</artifactId>
+            <version>${selenide.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Cucumber: ядро + JUnit 5 Platform engine -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Allure-интеграции для Cucumber и Selenide -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <version>${allure.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-selenide</artifactId>
+            <version>${allure.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Logback: чтобы исключить WARNING "No SLF4J providers were found" -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback-classic.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire.version}</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <java.util.logging.config.file>
+                            ${project.basedir}/src/test/resources/logging.properties
+                        </java.util.logging.config.file>
+                        <allure.results.directory>
+                            ${project.build.directory}/allure-results
+                        </allure.results.directory>
+                    </systemPropertyVariables>
+                    <!-- Это нужно для того, чтобы JUnit Platform нашёл и Jupiter-, и Cucumber-тесты -->
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/*Tests.java</include>
+                        <include>**/CucumberTestRunner.java</include>
+                        <include>**/SelenideTestRunner.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure-maven.version}</version>
+                <configuration>
+                    <reportVersion>${allure.version}</reportVersion>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
