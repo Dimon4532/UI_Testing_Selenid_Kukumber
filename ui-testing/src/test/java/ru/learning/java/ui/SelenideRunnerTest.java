@@ -1,5 +1,6 @@
 package ru.learning.java.ui;
 
+import com.codeborne.selenide.ex.ElementNotFound;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -7,7 +8,10 @@ import io.qameta.allure.Step;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import ru.learning.java.ui.pages.CheckboxesPage;
+import ru.learning.java.ui.pages.DropdownPage;
 import ru.learning.java.ui.pages.LoginPage;
 
 import static com.codeborne.selenide.Condition.checked;
@@ -18,6 +22,7 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.title;
 import static com.codeborne.selenide.WebDriverRunner.url;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * UI-тесты на Selenide.
@@ -29,6 +34,7 @@ public class SelenideRunnerTest extends BaseUiTest {
 
   private final LoginPage loginPage = new LoginPage();
   private final CheckboxesPage checkboxesPage = new CheckboxesPage();
+  private final DropdownPage dropdownPage = new DropdownPage();
 
   @Test
   @Story("Login Form")
@@ -68,9 +74,31 @@ public class SelenideRunnerTest extends BaseUiTest {
     checkboxesPage.checkbox(2).shouldBe(not(checked));
   }
 
+  @ParameterizedTest(name = "Опция: {0}")
+  @ValueSource(strings = {"Option 1", "Option 2"})
+  @Story("Dropdown")
+  @DisplayName("4. Выбор опции в выпадающем списке по тексту")
+  @Description("Проверяем все доступные для выбора опции dropdown по видимому тексту.")
+  void dropdownOptionCanBeSelectedByVisibleText(String optionText) {
+    dropdownPage.openPage()
+                .selectByVisibleText(optionText)
+                .shouldHaveSelectedOption(optionText);
+  }
+
+  @Test
+  @Story("Dropdown")
+  @DisplayName("5. Нельзя выбрать опцию, которой нет в dropdown")
+  void missingDropdownOptionCannotBeSelected() {
+    dropdownPage.openPage();
+
+    assertThatThrownBy(() -> dropdownPage.selectByVisibleText("Option 3"))
+      .isInstanceOf(ElementNotFound.class)
+      .hasMessageContaining("Option 3");
+  }
+
   @Test
   @Story("Navigation")
-  @DisplayName("4. Открытие главной страницы и переход по ссылке")
+  @DisplayName("6. Открытие главной страницы и переход по ссылке")
   void canNavigateFromHome() {
     openHome();
     // На главной есть ссылка "Form Authentication"
